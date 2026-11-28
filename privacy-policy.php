@@ -45,7 +45,7 @@ $pri_data = $privacy_data['data']['sections'][1]['content'] ?? "";
         <!--==== Latest Classes ====-->
         <section class="md:mt-2">
             <div class="2xl:w-[1500px] xl:w-[1280px] lg:w-[1080px] sm:mx-auto mx-4 mt-10">
-                <?= $pri_data ?>
+                <div class="cms-content"><?= $pri_data ?></div>
             </div>
         </section>
         <!-- END -->

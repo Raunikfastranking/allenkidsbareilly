@@ -84,7 +84,7 @@ $pageData = $admission_data;
             <div class="comman-container-1280">
                 <div class="md:flex">
                     <div class="md:w-[60%]">
-                        <?php echo $admission_data['data']['sections'][2]['columns'][0]['content'] ?? "" ?>
+                        <div class="cms-content"><?php echo $admission_data['data']['sections'][2]['columns'][0]['content'] ?? "" ?></div>
                     </div>
                     <div class="md:w-[40%] md:mt-0 mt-8">
                         <div>
@@ -215,7 +215,7 @@ $pageData = $admission_data;
                     </div>
                     <div class="md:w-[40%] md:mt-18 mt-8">
                         <div>
-                            <?php echo $admission_data['data']['sections'][6]['columns'][1]['content'] ?? "" ?>
+                            <div class="cms-content"><?php echo $admission_data['data']['sections'][6]['columns'][1]['content'] ?? "" ?></div>
                         </div>
                     </div>
                 </div>
@@ -269,7 +269,7 @@ $pageData = $admission_data;
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                                 </svg>
                             </summary>
-                            <?php echo $item['content'] ?>
+                            <div class="cms-content"><?php echo $item['content'] ?></div>
 
                         </details>
                     <?php } ?>

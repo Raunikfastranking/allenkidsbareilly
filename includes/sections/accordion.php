@@ -20,7 +20,7 @@
                      </svg>
                  </button>
                  <div class="px-4 overflow-hidden content bg-white" style="max-height: 0; transition: max-height 300ms ease;">
-                     <div class="py-3 text-gray-700">
+                     <div class="py-3 text-gray-700 cms-content">
                          <?= $items['content'] ?? "" ?>
                      </div>
                  </div>

@@ -7,7 +7,7 @@
                         alt="Taekwondo" />
                     <div class="p-4 pt-6">
                         <h2 class="text-[22px] text-[#2C4073]"><?= $items['title'] ?? '' ?></h2>
-                        <p class="text-[18px] text-[#70747F] mt-2"><?= $items['description'] ?? '' ?></p>
+                        <div class="cms-content text-[18px] text-[#70747F] mt-2"><?= $items['description'] ?? '' ?></div>
                     </div>
                 </div>
             </div>

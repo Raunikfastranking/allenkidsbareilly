@@ -68,7 +68,7 @@ $pageData = $contactData;
             <div class="comman-container-1280">
                 <div class="md:flex gap-12">
                     <div class="md:mt-0 mt-5 md:w-[50%]">
-                        <?php echo $contactData['data']['sections'][1]['columns'][0]['content'] ?? "" ?>
+                        <div class="cms-content"><?php echo $contactData['data']['sections'][1]['columns'][0]['content'] ?? "" ?></div>
                     </div>
                     <div data-aos="zoom-in-right" class="md:w-[50%] md:mt-0 mt-8">
                         <img src="<?php echo $contactData['data']['sections'][1]['columns'][1]['image_url'] ?? "assets/images/contact-us.png" ?>" width="100%" alt="<?= htmlspecialchars($contactData['data']['sections'][1]['columns'][1]['image_alt']) ?>">

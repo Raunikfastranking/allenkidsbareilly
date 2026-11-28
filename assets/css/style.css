@@ -122,7 +122,7 @@
    background-position: bottom center;
    background-repeat: no-repeat;
    background-size: auto;
-   height: 100%;
+   min-height: 100%;
    background-size: 100%;
  }
 
@@ -413,8 +413,10 @@
  }
 
  .newsletter-bg {
+   background-color: #223668;
    background-image: url("../../assets/images/contact/newsletter.webp");
    background-repeat: no-repeat;
+   background-size: 100% 100%;
  }
 
  .event-news-cover {
@@ -575,3 +577,147 @@
     width: 20px !important;
     height: 20px !important;
 }
+/* ===== CMS rich-text content =====
+   CMS HTML (lists, tables, headings, links) is reset by Tailwind's preflight.
+   These rules restore formatting inside .cms-content containers only. */
+.cms-content ul {
+    list-style: disc;
+}
+
+.cms-content ol {
+    list-style: decimal;
+}
+
+.cms-content ul,
+.cms-content ol {
+    margin: 0 0 1em;
+    padding-left: 1.5em;
+}
+
+.cms-content ul ul {
+    list-style: circle;
+}
+
+.cms-content ul ul ul {
+    list-style: square;
+}
+
+.cms-content ol ol {
+    list-style: lower-alpha;
+}
+
+.cms-content ol ol ol {
+    list-style: lower-roman;
+}
+
+.cms-content li {
+    margin: 0.25em 0;
+    white-space: normal !important;
+}
+
+.cms-content li > p {
+    display: inline;
+    margin: 0;
+}
+
+.cms-content p {
+    margin: 0 0 1em;
+}
+
+.cms-content h1,
+.cms-content h2,
+.cms-content h3,
+.cms-content h4,
+.cms-content h5,
+.cms-content h6 {
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 1em 0 0.5em;
+}
+
+.cms-content h1 { font-size: 2em; }
+.cms-content h2 { font-size: 1.6em; }
+.cms-content h3 { font-size: 1.35em; }
+.cms-content h4 { font-size: 1.15em; }
+.cms-content h5 { font-size: 1em; }
+.cms-content h6 { font-size: 0.95em; }
+
+.cms-content a {
+    color: #A32CFF;
+    text-decoration: underline;
+}
+
+.cms-content strong,
+.cms-content b {
+    font-weight: 700;
+}
+
+.cms-content em,
+.cms-content i {
+    font-style: italic;
+}
+
+.cms-content u {
+    text-decoration: underline;
+}
+
+.cms-content s,
+.cms-content strike,
+.cms-content del {
+    text-decoration: line-through;
+}
+
+.cms-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+
+.cms-content th,
+.cms-content td {
+    border: 1px solid #d1d5db;
+    padding: 0.5em 0.75em;
+    text-align: left;
+    vertical-align: top;
+}
+
+.cms-content th {
+    background: #f3f4f6;
+    font-weight: 700;
+}
+
+.cms-content blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding: 0.25em 1em;
+    margin: 1em 0;
+    color: #555;
+}
+
+.cms-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.cms-content hr {
+    border: 0;
+    border-top: 1px solid #d1d5db;
+    margin: 1.5em 0;
+}
+
+.cms-content pre {
+    background: #f3f4f6;
+    padding: 1em;
+    margin: 1em 0;
+    overflow: auto;
+}
+
+.cms-content sub,
+.cms-content sup {
+    font-size: 0.75em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+.cms-content sup { top: -0.5em; }
+.cms-content sub { bottom: -0.25em; }

@@ -12,7 +12,7 @@
             </h3>
             <!-- <h2 class="text-[45px] leading-11 mt-4">At Allen Kids</h2> -->
             <div>
-                <?= $data['content'] ?? "" ?>
+                <div class="cms-content"><?= $data['content'] ?? "" ?></div>
             </div>
         </div>
          <?php include __DIR__ . '/../includes/sections/section-content.php'; ?>

@@ -9,7 +9,7 @@
         <div class="text-center text-white pt-20">
             <h3 class="flex justify-center gap-3 text-[20px] font-[400]"><img src="assets/images/icon-arrow-02.png" alt=""> <?= strip_tags($data['content_heading']) ?? "" ?> <img src="assets/images/icon-arrow-1.png" alt=""></h3>
             <div>
-                <?= $data['content'] ?? "" ?>
+                <div class="cms-content"><?= $data['content'] ?? "" ?></div>
             </div>
         </div>
         
