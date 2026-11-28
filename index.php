@@ -689,7 +689,7 @@ $pageData = $homePage;
                                             </span>
                                         </div>
                                         <h2 class="text-[22px] text-[#2C4073] leading-7 mt-3"><?= htmlspecialchars($blog['blogdetails'][0]['title']) ?></h2>
-                                        <p class="text-[18px] text-[#70747F] mt-1 mb-3"><?= htmlspecialchars(substr($blog['blogdetails'][0]['description'],0,50)) ?></p>
+                                        <p class="text-[18px] text-[#70747F] mt-1 mb-3"><?= htmlspecialchars(substr(strip_tags($blog['blogdetails'][0]['description']),0,50)) ?></p>
                                         <a href="/blog/<?php echo $blog['slug'] ?>"
                                             class="text-[#2C4073] text-[16px] uppercase flex gap-2 items-center transition-all hover:text-[#A32CFF]">
                                             Read More
