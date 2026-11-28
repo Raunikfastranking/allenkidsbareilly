@@ -29,7 +29,7 @@
                 </svg>
             </h2>
             <div>
-                <?= $data['content'] ?? "" ?>
+                <div class="cms-content"><?= $data['content'] ?? "" ?></div>
             </div>
         </div>
         

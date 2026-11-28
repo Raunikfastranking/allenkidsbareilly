@@ -87,14 +87,14 @@ $pageData = $tipsData;
                             <img src="<?php echo $tipsData['data']['sections'][2]['columns'][0]['image_url'] ?? "assets/images/parent-feedback/tip1.webp" ?>" alt="<?= htmlspecialchars($tips_data['data']['sections'][2]['columns']['image_alt']) ?>">
                         </div>
                            <div class="md:w-[50%] mt-8">
-                            <?php echo $tipsData['data']['sections'][2]['columns'][1]['content'] ?? "" ?>
+                            <div class="cms-content"><?php echo $tipsData['data']['sections'][2]['columns'][1]['content'] ?? "" ?></div>
                         </div>
                     </div>
                     
                 </div>
 
                 <div class="mt-3">
-                    <?php echo $tipsData['data']['sections'][3]['content'] ?? "" ?>
+                    <div class="cms-content"><?php echo $tipsData['data']['sections'][3]['content'] ?? "" ?></div>
                 </div>
 
                  <!--==== Dynamic Section ====-->

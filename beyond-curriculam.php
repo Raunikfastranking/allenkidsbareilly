@@ -45,7 +45,7 @@ $pageData = $curriculumData;
         <section class="mt-15">
             <div class="comman-container-1280">
                 <div>
-                    <h3 class="text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][1]['content'] ?? "" ?></h3>
+                    <div class="cms-content text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][1]['content'] ?? "" ?></div>
                 </div>
                 <div class="md:flex items-center gap-12 mt-8">
                     <div class="md:w-[50%] relative">
@@ -64,7 +64,7 @@ $pageData = $curriculumData;
                     </div>
                     <div class="md:w-[50%] md:mt-0 mt-6">
                         <div>
-                            <p class="text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][1]['columns'][1]['content'] ?></p>
+                            <div class="cms-content text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][1]['columns'][1]['content'] ?></div>
                         </div>
                     </div>
                 </div>
@@ -80,7 +80,7 @@ $pageData = $curriculumData;
                     <div class="md:flex items-center md:py-15 py-3 gap-12">
                         <div class="md:w-[50%] md:mt-0 mt-6">
                             <div>
-                                <p class="text-[#fff] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][2]['columns'][0]['content'] ?></p>
+                                <div class="cms-content text-[#fff] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][2]['columns'][0]['content'] ?></div>
                             </div>
                         </div>
                         <div class="md:w-[50%] relative md:mt-0 mt-6">
@@ -109,7 +109,7 @@ $pageData = $curriculumData;
                             <img src="assets/images/beyond-carriculum/art-vector.webp" class="md:w-[100%] w-[80px]" alt="animation Two">
                         </div>
                         <div data-aos="fade-right">
-                            <?php echo $curriculumData['data']['sections'][3]['columns'][0]['content'] ?? ""; ?>
+                            <div class="cms-content"><?php echo $curriculumData['data']['sections'][3]['columns'][0]['content'] ?? ""; ?></div>
                         </div>
                         <div class="absolute md:bottom-30 bottom-20 left-10 z-10 animate-scale-loop">
                             <img src="assets/images/beyond-carriculum/art-pot.webp" class="md:w-[100px] w-[60px]" alt="animation Two">
@@ -117,7 +117,7 @@ $pageData = $curriculumData;
                     </div>
                     <div class="md:w-[50%] md:mt-0 mt-6">
                         <div>
-                            <p class="text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][3]['columns'][1]['content'] ?? "" ?></p>
+                            <div class="cms-content text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][3]['columns'][1]['content'] ?? "" ?></div>
                         </div>
                     </div>
                 </div>
@@ -142,13 +142,13 @@ $pageData = $curriculumData;
                                 <img src="assets/images/beyond-carriculum/c-g.webp" class="md:w-[120px] w-[60px]" alt="Yoga">
                             </div>
                             <div class="relative z-10">
-                                <p class="text-[#fff] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][4]['columns'][0]['content'] ?? "" ?></p>
+                                <div class="cms-content text-[#fff] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][4]['columns'][0]['content'] ?? "" ?></div>
                             </div>
                         </div>
                         <div class="md:w-[50%] relative md:mt-0 mt-8">
                             <div data-aos="fade-right">
                                 <!-- <img src="assets/images/beyond-carriculum/yoga.webp" alt="Yoga"> -->
-                                <?php echo $curriculumData['data']['sections'][4]['columns'][1]['content'] ?? ""; ?>
+                                <div class="cms-content"><?php echo $curriculumData['data']['sections'][4]['columns'][1]['content'] ?? ""; ?></div>
                             </div>
                         </div>
                     </div>
@@ -182,7 +182,7 @@ $pageData = $curriculumData;
                     </div>
                     <div class="md:w-[50%] md:mt-0 mt-6">
                         <div>
-                            <p class="text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][5]['columns'][0]['content'] ?? "" ?></p>
+                            <div class="cms-content text-[#70747F] md:text-[20px] mt-3"><?php echo $curriculumData['data']['sections'][5]['columns'][0]['content'] ?? "" ?></div>
                         </div>
                     </div>
                 </div>

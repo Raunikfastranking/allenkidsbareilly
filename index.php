@@ -1,7 +1,13 @@
 <?php
 $page =  "/";
 require_once 'proxy/api.php';
-$homePage = fetchApiData("api/pages/best-preschool-in-bareilly-your-childs-second-home");
+$indexApiData = fetchApiDataMulti([
+    "api/pages/best-preschool-in-bareilly-your-childs-second-home",
+    "api/statistics/branch/5",
+    "api/galleries/events/branch/5",
+    "api/school-sessions",
+]);
+$homePage = $indexApiData["api/pages/best-preschool-in-bareilly-your-childs-second-home"];
 require_once "layouts/layout-function.php";
 $pageData = $homePage;
 ?>
@@ -138,7 +144,7 @@ $pageData = $homePage;
                         <img src="<?php echo $homePage['data']['sections'][2]['columns'][0]['image_url'] ?? "assets/images/why-choose-us/why-choose-us.webp" ?>" width="100%" alt="<?= htmlspecialchars($homePage['data']['sections'][2]['columns'][0]['image_alt'] ?? '') ?> ">
                     </div>
                     <div class="md:mt-0 mt-5 md:w-[55%]">
-                     <?php echo $homePage['data']['sections'][2]['columns'][1]['content'] ?>
+                     <div class="cms-content"><?php echo $homePage['data']['sections'][2]['columns'][1]['content'] ?></div>
 
                         <div class="grid-cols-2 gap-10 mt-7 lg:grid hidden">
                             <div class="md:flex gap-3 items-center" data-aos="zoom-in-up">
@@ -683,7 +689,7 @@ $pageData = $homePage;
                                             </span>
                                         </div>
                                         <h2 class="text-[22px] text-[#2C4073] leading-7 mt-3"><?= htmlspecialchars($blog['blogdetails'][0]['title']) ?></h2>
-                                        <p class="text-[18px] text-[#70747F] mt-1 mb-3"><?= htmlspecialchars(substr($blog['blogdetails'][0]['description'],0,50)) ?></p>
+                                        <p class="text-[18px] text-[#70747F] mt-1 mb-3"><?= htmlspecialchars(substr(strip_tags($blog['blogdetails'][0]['description']),0,50)) ?></p>
                                         <a href="/blog/<?php echo $blog['slug'] ?>"
                                             class="text-[#2C4073] text-[16px] uppercase flex gap-2 items-center transition-all hover:text-[#A32CFF]">
                                             Read More

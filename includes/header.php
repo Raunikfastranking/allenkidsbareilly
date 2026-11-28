@@ -7,13 +7,21 @@ if (!isset($page)) {
 }
 
 $api_url = "https://allenkids.allenhouseschools.com";
-$homePage = fetchApiData("api/pages/best-preschool-in-bareilly-your-childs-second-home");
-$blogData = fetchApiData("api/blogs/branch/5");
-$layoutParts = fetchApiData("api/public/branches/5/layout-parts/");
+$headerApiData = fetchApiDataMulti([
+    "api/pages/best-preschool-in-bareilly-your-childs-second-home",
+    "api/blogs/branch/5",
+    "api/public/branches/5/layout-parts/",
+    "api/menus/5",
+    "api/link-groups/",
+    "api/school-sessions",
+]);
+$homePage = $headerApiData["api/pages/best-preschool-in-bareilly-your-childs-second-home"];
+$blogData = $headerApiData["api/blogs/branch/5"];
+$layoutParts = $headerApiData["api/public/branches/5/layout-parts/"];
 $header_data = $layoutParts[0]['meta_data'] ?? [];
 $footer_data = $layoutParts[1]['meta_data'] ?? [];
-$menuData = fetchApiData("api/menus/5");
-$footer_links = fetchApiData("api/link-groups/");
+$menuData = $headerApiData["api/menus/5"];
+$footer_links = $headerApiData["api/link-groups/"];
 require_once __DIR__ . '/session-api.php';
 $sessions = allenkids_fetch_sessions();
 
@@ -357,6 +365,10 @@ function renderMenuItems($items, $page)
         transform: rotate(90deg);
     }
 
+    body.enquiry-modal-open .fixed-sidebar-buttons {
+        display: none !important;
+    }
+
     /* Popup Styles */
     .enquiry-popup-overlay {
         position: fixed;
@@ -366,11 +378,14 @@ function renderMenuItems($items, $page)
         height: 100%;
         background: rgba(0, 0, 0, 0.8);
         backdrop-filter: blur(5px);
-        z-index: 1000000;
+        z-index: 1000001;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        padding: 20px;
+        padding: 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        box-sizing: border-box;
     }
 
     .enquiry-popup-overlay.hidden {
@@ -379,14 +394,46 @@ function renderMenuItems($items, $page)
 
     .enquiry-popup-container {
         background: #ff424f;
-        padding: 50px 40px;
+        padding: 60px 40px 40px 40px;
         border-radius: 20px;
-        max-width: 500px;
+        max-width: min(500px, calc(100vw - 24px));
         width: 100%;
-        max-height: 90vh;
+        max-height: min(92vh, 100%);
+        margin: auto;
+        overflow-x: hidden;
         overflow-y: auto;
         position: relative;
+        box-sizing: border-box;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+    }
+
+    .enquiry-popup-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .enquiry-popup-container::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .enquiry-popup-container::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 3px;
+    }
+
+    .enquiry-popup-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Keep the embedded widget form compact so it fits without scrolling */
+    .enquiry-popup-container .ee-form-widget .ee-row:not(:last-child) {
+        margin-bottom: 10px;
+    }
+
+    .enquiry-popup-container .ee-form-widget label {
+        padding-top: 6px;
+        padding-bottom: 3px;
     }
 
     .popup-close-btn {
@@ -482,6 +529,34 @@ function renderMenuItems($items, $page)
             font-size: 15px;
             padding: 20px 10px;
         }
+
+        .enquiry-popup-container {
+            padding: 65px 25px 30px 25px;
+            max-height: 88vh;
+        }
+
+        .popup-close-btn {
+            top: 8px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            z-index: 10;
+        }
+
+        .enquiry-popup-container .ee-row:not(:last-child) {
+            margin-bottom: 10px;
+        }
+
+        .enquiry-popup-container .ee-form-widget label {
+            padding-top: 5px;
+            padding-bottom: 2px;
+            font-size: 14px;
+        }
+
+        .enquiry-popup-container .ee-form-footer {
+            margin-top: 15px;
+            padding-bottom: 10px;
+        }
     }
 
     @media (max-width: 480px) {
@@ -502,12 +577,39 @@ function renderMenuItems($items, $page)
         }
 
         .enquiry-popup-container {
-            padding: 40px 20px;
-            margin: 10px;
+            padding: 60px 15px 25px 15px;
+            margin: 5px;
+            max-height: 90vh;
         }
 
-        .text-[32px] {
-            font-size: 26px !important;
+        .popup-close-btn {
+            top: 5px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            z-index: 10;
+        }
+
+        .enquiry-popup-container .ee-row:not(:last-child) {
+            margin-bottom: 9px;
+        }
+
+        .enquiry-popup-container .ee-form-widget label {
+            padding-top: 4px;
+            padding-bottom: 2px;
+            font-size: 13px;
+        }
+
+        .enquiry-popup-container .ee-form-footer {
+            margin-top: 12px;
+            padding-bottom: 15px;
+        }
+
+        .enquiry-popup-container h2.text-\[32px\] {
+            font-size: 22px !important;
+            line-height: 1.25;
+            padding-left: 8px;
+            padding-right: 8px;
         }
     }
 </style>
@@ -553,89 +655,7 @@ function renderMenuItems($items, $page)
         <div class="popup-content">
             <h2 class="text-[32px] font-[500] text-white text-center mb-8">Enquiry For Session</h2>
 
-            <form id="HeadercontactForm" class="popup-form">
-
-                <!-- Vertical Fields -->
-                <div class="form-group-vertical">
-                    <select name="session"
-                        class="bg-white h-[45px] rounded-[6px] w-[100%] text-gray-500 pl-2"
-                        id="hyears" required>  <!-- CHANGED: id from "years" to "hyears" -->
-
-                        <option value="" disabled selected>Enquiry For Session</option>
-
-                        <?php
-                        $uniqueSessions = [];
-
-                        if (!empty($sessions)):
-                            foreach ($sessions as $item):
-                                $sessionName = trim($item['session'] ?? '');
-                                if ($sessionName === '') continue;
-
-                                if (in_array($sessionName, $uniqueSessions, true)) continue;
-                                $uniqueSessions[] = $sessionName;
-                        ?>
-                                <option value="<?= htmlspecialchars($sessionName) ?>">
-                                    <?= htmlspecialchars($sessionName) ?>
-                                </option>
-                        <?php
-                            endforeach;
-                        else:
-                        ?>
-                            <option value="">No sessions available</option>
-                        <?php endif; ?>
-                    </select>
-                </div>
-
-                <div class="form-group-vertical">
-                    <select name="grade" class="form-input" id="hgrade" required>
-                        <option value="" selected>Choose Grade</option>
-                        <?php
-                        // Include grades file
-                        include 'includes/grade-api.php';
-                        ?>
-                    </select>
-                </div>
-
-                <div class="form-group-vertical relative">
-                    <input type="text" class="form-input" id="hchildname" placeholder="Enter Child's Name" required maxlength="30">
-                    <span id="hchildname-error" class="text-black text-sm mt-1 hidden text-[15px]">Only
-                        letters and spaces allowed.</span>
-                </div>
-
-                <div class="form-group-vertical relative">
-                    <input type="text" class="form-input" id="hfmgname" placeholder="Father / Mother / Guardian Name"
-                        required maxlength="30">
-                    <span id="hfmgname-error" class="text-black text-sm mt-1 hidden text-[15px]">Only
-                        letters and spaces allowed.</span>
-                </div>
-
-                <div class="form-group-vertical relative">
-                    <input type="text" class="form-input" id="hmobile" placeholder="Enter Your Mobile No" required>
-                    <div id="hmobile-error" class="text-black text-sm mt-1 hidden text-[15px]">Please enter valid phone
-                        number</div>
-                </div>
-
-                <div class="form-group-vertical">
-                    <input type="email" class="form-input" id="hemail" placeholder="Enter Your Email" required>
-                    <span id="hemail-error" class="text-black text-sm mt-1 hidden text-[15px]">Please
-                        enter a valid email address.</span>
-                </div>
-                
-                <input type="hidden" id="hsource" value="">
-                
-                <!-- ADDED: Hidden field for SITE_PATH -->
-                <input type="hidden" id="hsitePath" value="<?= $SITE_PATH ?>">
-                
-                <div class="form-submit">
-                    <button type="submit" id="hcontacthSubmitBtn" class="submit-btn">
-                        Submit
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                            <path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"
-                                stroke-width="1.5" d="M4.5 12h15m0 0l-5.625-6m5.625 6l-5.625 6" />
-                        </svg>
-                    </button>
-                </div>
-            </form>
+            <?php $eeFormId = 'ee-form-14-popup'; include __DIR__ . '/enquiry-widget.php'; ?>
         </div>
     </div>
 </div>

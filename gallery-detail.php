@@ -142,10 +142,10 @@ $canonicalUrl = '/gallery/' . $id;
                     <!-- Description -->
                     <div class="text-center mb-12">
                         <h2 class="text-3xl md:text-[32px] font-bold text-[#000] mb-5">Description</h2>
-                        <p class="text-[#70747F] text-[18px] md:text-[20px] max-w-5xl mx-auto leading-relaxed">
+                        <div class="cms-content text-[#70747F] text-[18px] md:text-[20px] max-w-5xl mx-auto leading-relaxed">
                             <!-- <?= nl2br(htmlspecialchars($description)) ?> -->
-                            <?php echo htmlspecialchars(strip_tags($description)); ?>
-                        </p>
+                            <?php echo $description; ?>
+                        </div>
                     </div>
 
                     <!-- Media Grid -->
