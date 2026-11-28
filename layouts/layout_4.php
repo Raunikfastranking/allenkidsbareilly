@@ -8,7 +8,7 @@
     <div class="text-center text-white pt-10">
         <h2 class="md:text-[45px] text-[32px] leading-11 mt-4 text-[#2C4073]"><?= strip_tags($data['content_heading']) ?? "" ?></h2>
         <div>
-            <?= $data['content'] ?? "" ?>
+            <div class="cms-content"><?= $data['content'] ?? "" ?></div>
         </div>
     </div>
     <div class="comman-container-1050s">

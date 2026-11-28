@@ -77,11 +77,11 @@ $register_data = $about_data['data']['sections'][7] ?? [];
                 <div class="md:flex gap-5">
                     <div class="md:w-[50%]">
                         <div class="relative">
-                             <?= $about_us['columns'][0]['content'] ?? ''; ?>
+                             <div class="cms-content"><?= $about_us['columns'][0]['content'] ?? ''; ?></div>
                         </div>
                     </div>
                     <div class="md:w-[50%] md:mt-0 mt-7">
-                         <?= $about_us['columns'][1]['content'] ?? ''; ?>
+                         <div class="cms-content"><?= $about_us['columns'][1]['content'] ?? ''; ?></div>
                     </div>
                 </div>
             </div>
@@ -105,10 +105,10 @@ $register_data = $about_data['data']['sections'][7] ?? [];
                 </div>
                 <div class="md:flex gap-10 mt-10">
                     <div>
-                        <p class="text-[18px] text-white mt-3"><?= $m_v_data['columns'][0]['content'] ?? ''; ?></p>
+                        <div class="cms-content text-[18px] text-white mt-3"><?= $m_v_data['columns'][0]['content'] ?? ''; ?></div>
                     </div>
                     <div>
-                        <p class="text-[18px] text-white mt-3"> <?= $m_v_data['columns'][1]['content'] ?? ''; ?> </p>
+                        <div class="cms-content text-[18px] text-white mt-3"> <?= $m_v_data['columns'][1]['content'] ?? ''; ?> </div>
                     </div>
                 </div>
             </div>
@@ -129,9 +129,9 @@ $register_data = $about_data['data']['sections'][7] ?? [];
                     <div class="md:w-[50%] mt-10">
                         <div>
                               <div class="overflow-description">
-                                <p class="text-[#70747F] text-[20px] mt-6">
+                                <div class="cms-content text-[#70747F] text-[20px] mt-6">
                                     <?= $legacy_data['columns'][1]['content'] ?? ''; ?>
-                                </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -148,7 +148,7 @@ $register_data = $about_data['data']['sections'][7] ?? [];
                     <div class="md:w-[50%] mt-5">
                         <div>
                             <div class="overflow-description">
-                                <p class="text-[#70747F] text-[20px] mt-2"><?= $chairman_message['columns'][0]['content'] ?? ''; ?></p>
+                                <div class="cms-content text-[#70747F] text-[20px] mt-2"><?= $chairman_message['columns'][0]['content'] ?? ''; ?></div>
                             </div>
                          </div>
 
@@ -316,7 +316,7 @@ $register_data = $about_data['data']['sections'][7] ?? [];
                                     </ul>
                                 </div>
                             </div> -->
-                            <?= $history_years['columns'][0]['content'] ?? "" ?>
+                            <div class="cms-content"><?= $history_years['columns'][0]['content'] ?? "" ?></div>
                         </div>
                     </div>
                 </div>

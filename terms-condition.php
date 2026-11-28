@@ -45,7 +45,7 @@ $term_data = fetchApiData("api/pages/terms-conditions-pages-bareilly");
         <section class="md:mt-2">
             <div class="2xl:w-[1500px] xl:w-[1280px] lg:w-[1080px] sm:mx-auto mx-4 mb-10">
                 <div class=" pt-10">
-                      <?= $term_data['data']['sections'][1]['content'] ?? ""; ?>
+                      <div class="cms-content"><?= $term_data['data']['sections'][1]['content'] ?? ""; ?></div>
                  </div>
 
             </div>

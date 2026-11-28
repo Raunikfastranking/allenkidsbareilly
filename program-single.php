@@ -200,7 +200,7 @@
                     <div class="md:flex gap-10 mt-5">
                         <div class="md:w-[70%]">
                             <div>
-                                <?= $contentData['columns'][0]['content'] ?? "" ?>
+                                <div class="cms-content"><?= $contentData['columns'][0]['content'] ?? "" ?></div>
                             </div>
                         </div>
 
@@ -223,7 +223,7 @@
                                             </svg>
                                             <h3 class="text-[18px] text-[#2C4073]">Class Time</h3>
                                         </div>
-                                        <?= $contentData['columns'][1]['content'] ?>
+                                        <div class="cms-content"><?= $contentData['columns'][1]['content'] ?></div>
                                     </li>
                                     <li class="flex justify-between items-center border-b-[1px] border-[#E8EBF0] p-5">
                                         <div class="flex items-center gap-2">

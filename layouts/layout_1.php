@@ -15,7 +15,7 @@
          <div class="text-center text-white md:pt-30">
              <h2 class="md:text-[45px] text-[32px] leading-11 mt-4"><?= strip_tags($data['content_heading']) ?? "" ?></h2>
              <div>
-                 <?= $data['content'] ?? "" ?>
+                 <div class="cms-content"><?= $data['content'] ?? "" ?></div>
              </div>
          </div>
           

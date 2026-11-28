@@ -8,7 +8,7 @@
                 alt="<?= htmlspecialchars($column['image_alt'] ?? 'section-image'); ?>" class="w-[100%] rounded-xl">
         </div>
         <?php elseif ($column['content_type'] === 'text' && !empty($column['content'])): ?>
-        <div class="text-content">
+        <div class="text-content cms-content">
             <?= $column['content']; ?>
         </div>
         <?php endif; ?>

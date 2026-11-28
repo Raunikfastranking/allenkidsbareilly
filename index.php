@@ -144,7 +144,7 @@ $pageData = $homePage;
                         <img src="<?php echo $homePage['data']['sections'][2]['columns'][0]['image_url'] ?? "assets/images/why-choose-us/why-choose-us.webp" ?>" width="100%" alt="<?= htmlspecialchars($homePage['data']['sections'][2]['columns'][0]['image_alt'] ?? '') ?> ">
                     </div>
                     <div class="md:mt-0 mt-5 md:w-[55%]">
-                     <?php echo $homePage['data']['sections'][2]['columns'][1]['content'] ?>
+                     <div class="cms-content"><?php echo $homePage['data']['sections'][2]['columns'][1]['content'] ?></div>
 
                         <div class="grid-cols-2 gap-10 mt-7 lg:grid hidden">
                             <div class="md:flex gap-3 items-center" data-aos="zoom-in-up">

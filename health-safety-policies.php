@@ -79,7 +79,7 @@ $pageData = $health_data;
                 </div>
                  
                 <div class="mt-15">
-                     <?php echo $health_data['data']['sections'][1]['content'] ?? "" ?>
+                     <div class="cms-content"><?php echo $health_data['data']['sections'][1]['content'] ?? "" ?></div>
                 </div>
  
                

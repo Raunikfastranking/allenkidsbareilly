@@ -73,7 +73,7 @@ if (!empty($newsData['data']['sections']) && is_array($newsData['data']['section
                             <!-- SVG content unchanged -->
                         </svg>
                     </h2>
-                    <?php echo $newsData['data']['sections'][0]['content'] ?? "" ?>
+                    <div class="cms-content"><?php echo $newsData['data']['sections'][0]['content'] ?? "" ?></div>
                 </div>
 
                 <div class="mt-10">
@@ -103,9 +103,9 @@ if (!empty($newsData['data']['sections']) && is_array($newsData['data']['section
                                     <h3 class="text-black text-[20px] mt-5">
                                         <?php echo $textFirst['content_heading'] ?? ''; ?>
                                     </h3>
-                                    <p class="text-black text-[18px] flex gap-2 items-baseline mt-2">
+                                    <div class="cms-content text-black text-[18px] flex gap-2 items-baseline mt-2">
                                         <?php echo $textFirst['content'] ?? ''; ?>
-                                    </p>
+                                    </div>
                                 </div>
                             </div>
                     <?php
@@ -124,9 +124,9 @@ if (!empty($newsData['data']['sections']) && is_array($newsData['data']['section
                                 <h3 class="text-black text-[20px] mt-5">
                                     <?php echo $section['content_heading'] ?? ''; ?>
                                 </h3>
-                                <p class="text-center text-gray-500 text-[18px] mx-auto mt-2 md:w-[60%]">
+                                <div class="cms-content text-center text-gray-500 text-[18px] mx-auto mt-2 md:w-[60%]">
                                     <?php echo $section['content'] ?? ''; ?>
-                                </p>
+                                </div>
                             </div>
                     <?php
                         }
